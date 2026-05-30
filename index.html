@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIRE Compass · 财务自由罗盘</title>
+<meta name="description" content="Privacy-first, inflation-aware FIRE & Coast FIRE calculator. Runs entirely in your browser — no tracking, no server. 隐私优先、考虑通胀的财务自由计算器,纯浏览器运行。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="brand">
+      <span class="compass" aria-hidden="true">✦</span>
+      <div>
+        <h1>FIRE&nbsp;Compass <span class="zhname">· 财务自由罗盘</span></h1>
+        <p class="tag" data-i18n="tagline">在今天的购买力下,算出你离财务自由还有多远。</p>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="seg" id="langSeg">
+        <button data-lang="zh" class="on">中文</button><button data-lang="en">EN</button>
+      </div>
+      <select id="curSel" aria-label="currency">
+        <option value="¥">¥ CNY</option><option value="$">$ USD</option>
+        <option value="€">€ EUR</option><option value="£">£ GBP</option>
+      </select>
+    </div>
+  </header>
+
+  <p class="privacy" data-i18n="privacy">🔒 全部计算在你的浏览器里完成,数据只存本机,不上传任何服务器。</p>
+
+  <main>
+    <!-- inputs -->
+    <section class="card inputs">
+      <h2 data-i18n="yourNumbers">你的数字</h2>
+      <div class="grid">
+        <label class="fld"><span data-i18n="nw">现有可投资资产</span><input type="number" id="nw" min="0" step="1000"></label>
+        <label class="fld"><span data-i18n="income">税后年收入</span><input type="number" id="income" min="0" step="1000"></label>
+        <label class="fld"><span data-i18n="spend">当前年支出</span><input type="number" id="spend" min="0" step="1000"></label>
+        <label class="fld"><span data-i18n="retSpend">退休后年支出</span><input type="number" id="retSpend" min="0" step="1000" placeholder=""><small data-i18n="retSpendHint">留空 = 同当前支出</small></label>
+        <label class="fld"><span data-i18n="ret">预期年化收益(名义)</span><div class="pct"><input type="number" id="ret" step="0.1">%</div></label>
+        <label class="fld"><span data-i18n="infl">预期通胀</span><div class="pct"><input type="number" id="infl" step="0.1">%</div></label>
+        <label class="fld"><span data-i18n="swr">安全提取率(SWR)</span><div class="pct"><input type="number" id="swr" step="0.1">%</div><small data-i18n="swrHint">4% ≈ 25 倍年支出</small></label>
+        <label class="fld"><span data-i18n="age">当前年龄</span><input type="number" id="age" min="0" max="100" step="1"></label>
+        <label class="fld"><span data-i18n="coastAge">传统退休年龄</span><input type="number" id="coastAge" min="30" max="90" step="1"><small data-i18n="coastAgeHint">用于 Coast FIRE</small></label>
+      </div>
+      <p class="realnote"><span data-i18n="realReturnLabel">真实(扣通胀)收益率:</span> <b id="realReturnOut">–</b></p>
+    </section>
+
+    <!-- hero result -->
+    <section class="card hero" id="hero">
+      <div class="hero-main">
+        <span class="hero-kicker" data-i18n="freeIn">你将在</span>
+        <div class="hero-num"><b id="r-years">–</b><span class="unit" data-i18n="yearsUnit">年后</span></div>
+        <span class="hero-kicker" data-i18n="freeTail">实现财务自由</span>
+      </div>
+      <p class="hero-sub" id="r-years-sub">–</p>
+    </section>
+
+    <!-- metric cards -->
+    <section class="metrics">
+      <div class="card stat">
+        <span class="stat-label" data-i18n="fiNumber">财务自由数字</span>
+        <b class="stat-val" id="r-finumber">–</b>
+        <small class="stat-foot" data-i18n="fiNumberFoot">达到这个净资产即可靠提取生活</small>
+      </div>
+      <div class="card stat">
+        <span class="stat-label" data-i18n="savingsRate">储蓄率</span>
+        <b class="stat-val" id="r-savingsrate">–</b>
+        <small class="stat-foot" id="r-savingsrate-foot">–</small>
+      </div>
+      <div class="card stat" id="coastCard">
+        <span class="stat-label">Coast FIRE</span>
+        <b class="stat-val" id="r-coast">–</b>
+        <small class="stat-foot" id="r-coast-sub">–</small>
+      </div>
+      <div class="card stat wide">
+        <span class="stat-label" data-i18n="biggestLever">最大杠杆</span>
+        <b class="stat-val small" id="r-lever">–</b>
+        <small class="stat-foot" data-i18n="leverFoot">同样努力,这件事最能缩短时间</small>
+      </div>
+    </section>
+
+    <!-- charts -->
+    <section class="card chartbox">
+      <h2 data-i18n="trajTitle">净资产轨迹(今天的购买力)</h2>
+      <div id="chart-traj" class="chart"></div>
+    </section>
+
+    <section class="card chartbox">
+      <h2 data-i18n="savingsTitle">储蓄率 → 多少年退休</h2>
+      <p class="chart-note" data-i18n="savingsNote">著名的「简单到震惊的数学」:假设退休后开销 = 当前开销,你的储蓄率几乎单独决定一切。收入高低都不如这条曲线重要。</p>
+      <div id="chart-savings" class="chart"></div>
+    </section>
+
+    <!-- explainer -->
+    <details class="card explain">
+      <summary data-i18n="howTitle">这背后的假设与数学(点开)</summary>
+      <div class="explain-body" data-i18n-html="howBody"></div>
+    </details>
+  </main>
+
+  <footer>
+    <span data-i18n="footMade">开源 · MIT 许可 · 数据不出本地</span> ·
+    <a href="https://github.com/" id="repoLink" target="_blank" rel="noopener">GitHub</a>
+    <p class="disclaimer" data-i18n="disclaimer">仅为教育与规划用途,不构成投资建议。市场收益不保证,过往不代表未来。</p>
+  </footer>
+</div>
+
+<script src="assets/fire.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

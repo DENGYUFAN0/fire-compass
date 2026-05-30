@@ -1,0 +1,22 @@
+{
+  "name": "fire-compass",
+  "version": "1.0.0",
+  "description": "Privacy-first, inflation-aware FIRE & Coast FIRE calculator that runs entirely in your browser. 隐私优先、考虑通胀的财务自由(FIRE)计算器,纯浏览器运行、数据不出本地。",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "fire",
+    "financial-independence",
+    "retire-early",
+    "coast-fire",
+    "calculator",
+    "personal-finance",
+    "investing",
+    "financial-freedom",
+    "财务自由"
+  ],
+  "license": "MIT",
+  "private": false
+}
