@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 380" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" role="img" aria-label="fire-compass banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6f2ea"/><stop offset="1" stop-color="#efe7d9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1100" height="380" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1098" height="378" fill="none" stroke="#e2dccf" stroke-width="2"/>
+  <text x="56" y="78" font-family="Georgia,serif" font-size="22" fill="#c2552a">✦</text>
+  <text x="54" y="172" font-family="Georgia,serif" font-size="64" font-weight="600" fill="#1b2230">fire-compass</text>
+  <text x="58" y="214" font-size="21" fill="#5d5446">Inflation-aware FIRE &amp; Coast FIRE calculator</text>
+  <text x="58" y="242" font-size="15" fill="#8a8071">在今天的购买力下,算出你离财务自由还有多远</text>
+  <g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#c2552a">
+    <rect x="58" y="266" width="104" height="30" rx="15" fill="none" stroke="#e3c3b3"/><text x="110" y="286" text-anchor="middle">In-browser</text>
+    <rect x="172" y="266" width="98" height="30" rx="15" fill="none" stroke="#e3c3b3"/><text x="221" y="286" text-anchor="middle">Zero-deps</text>
+    <rect x="280" y="266" width="106" height="30" rx="15" fill="none" stroke="#e3c3b3"/><text x="333" y="286" text-anchor="middle">Unit-tested</text>
+  </g>
+  <g transform="translate(720,72)">
+    <rect width="324" height="236" rx="14" fill="#fffdf8" stroke="#e2dccf"/>
+    <line x1="26" y1="64" x2="298" y2="64" stroke="#d97757" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="298" y="56" text-anchor="end" font-family="ui-monospace,monospace" font-size="11" fill="#c2552a">FI number</text>
+    <polyline points="26,206 70,196 114,178 158,150 202,118 246,86 298,64" fill="none" stroke="#1f6f63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="26" y1="206" x2="298" y2="206" stroke="#ddd5c6"/>
+    <circle cx="298" cy="64" r="6.5" fill="#d97757" stroke="#fffdf8" stroke-width="2.5"/>
+    <text x="26" y="228" font-family="ui-monospace,monospace" font-size="11" fill="#8a8071">years to financial independence →</text>
+  </g>
+  <text x="56" y="350" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#a8a293">github.com/DENGYUFAN0  ·  the compass tools</text>
+</svg>

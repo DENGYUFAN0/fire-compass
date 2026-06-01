@@ -1,5 +1,7 @@
 # FIRE Compass · 财务自由罗盘 ✦
 
+![fire-compass — inflation-aware FIRE & Coast FIRE calculator](docs/hero.svg)
+
 A **privacy-first, inflation-aware** calculator for **FIRE** (Financial Independence, Retire Early) and **Coast FIRE**. It runs entirely in your browser — no accounts, no tracking, no server. Your numbers never leave your device.
 
 > 一个**隐私优先、考虑通胀**的财务自由(FIRE)计算器。纯前端、零依赖、数据不出本地。在「今天的购买力」下告诉你:还要多少年退休、需要多少钱、以及哪个动作最能提前自由。
